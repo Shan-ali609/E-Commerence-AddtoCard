@@ -1,19 +1,14 @@
+
+import React from 'react';
 import Cathobject from '@/components/Cathobject';
 import Timer from '@/components/Timer';
 import { getProducts } from '@/lib/fetchproduct';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import React from 'react';
 
-interface PageProps {
-  params: {
-    id: number;
-  };
-}
 
-const Page = async ({ params }: PageProps) => {
-     console.log("params",params)
-    const { id } = params;
+const Page = async ({ params }: {params: Promise<{id : string}> }) => {
+    const { id } = await params;
     const products = await getProducts();
     const project = products.find((p) => p.id === Number(id));
 

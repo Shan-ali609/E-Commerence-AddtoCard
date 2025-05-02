@@ -3,7 +3,19 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Createcontext } from '@/context/contextprovider';
 
-const Cathobject = ({ id , projectss }: any) => {
+const Cathobject = ({
+    id,
+    projectss,
+  }: {
+    id: number;
+    projectss: {
+      id: number;
+      title: string;
+      description: string;
+      image: string;
+      price: number;
+    };
+  }) => {
     const { cart , dispatch } = useContext(Createcontext);
     // console.log("projectss",projectss)
   
@@ -49,7 +61,13 @@ const Cathobject = ({ id , projectss }: any) => {
 
 
 
-    const handleAddToCart = (projectss:any) => {
+    const handleAddToCart = (  projectss: {
+        id: number;
+        title: string;
+        description: string;
+        image: string;
+        price: number;
+      }) => {
         // Check if the product is already in the cart
         const isInCart = cart.some(item => item.id === projectss.id);
         
